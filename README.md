@@ -54,9 +54,11 @@ a past defect and accept a legitimate case. A scoped rule table records the
 owner and check. Local implementation authority carries forward. Publication,
 security changes, and broad CI policy changes need their own authority.
 
-[Architect](skills/architect/SKILL.md) screens designs for split ownership,
-duplicate supported paths, importable internals, and hand-synced lists. The
-preferred design makes a locally sensible edit safe across the repository.
+[Architect](skills/architect/SKILL.md) traces the systems a change touches and
+sketches two shapes. It picks the one with one owner for each piece of state,
+one way to do each task, and the least for callers to know, so an edit that
+looks right from one file is safe across the repository. A large or contested
+design runs [arena](skills/arena/SKILL.md) instead.
 
 ## Verify autonomous work in rounds
 
@@ -97,13 +99,19 @@ It runs only when explicitly invoked.
 Before a task, [in your own words](skills/in-your-own-words/SKILL.md) restates
 your goals and the problem so a misreading shows up before any edit.
 [Sharpen](skills/sharpen/SKILL.md) rewrites a prompt to be deeper, not bigger,
-and hands it back without doing the task. Both run only when explicitly invoked.
+and hands it back without doing the task. The rewritten prompt asks the agent to
+prototype any choice an experiment can settle and leaves product and preference
+choices to you. [Reframe](skills/reframe/SKILL.md) teaches the expert terms for
+what you're building, borrows terms from neighboring fields that solved the same
+problem, and rewrites your description with them. All three run only when
+explicitly invoked.
 
 ```text
 /poteto-help which skill should I use to review this branch?
 /ketchup
 /grill-me the canvas feature
 /sharpen write a migration guide for the v2 config format
+/reframe the sync engine in this repo
 ```
 
 ## Verify what tests rarely reach

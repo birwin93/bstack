@@ -5,17 +5,9 @@ description: Apply before measuring, and before trusting, reporting, or acting o
 
 # Explain the number
 
-- Write the decision before you run. Name the result that would change a decision, and the noise floor. Stop when the run-to-run spread is larger than the effect.
-- Ask why the number is not twice as good. Name the limiting resource or code path from a profile or counter, map it to source and check the load generator. Reading code alone does not establish a limiter.
-- Rule out other explanations with evidence: errors, incorrect output, cached/skipped work, code that never ran, untuned settings, noise and a component too small to matter end to end.
-- Keep the command, revision, workload, trial count, spread and limiter evidence with the number in a linked artifact.
+- **Write the decision before you run.** Name the result that would change it, and the noise floor. Stop when the run-to-run spread is larger than the effect.
+- **Ask "why not double?"** Name the resource or code path that bounds the result, from a profile or counters taken during a run. A guess from reading the code is not a limiter.
+- **List what else the number could be measuring** (errors, skipped or cached work, code that never ran, an untuned side, noise, a piece too small to matter) and rule out each one with evidence.
+- **Keep the run count, the spread, and the limiter with the number.**
 
-For performance, run [benchmark-checklist](../benchmark-checklist/SKILL.md). Tune both sides for production, interleave at least five trials per side, report median/range and check physical limits. Label a claimed difference inconclusive when its evidence is missing or invalid.
-
-A user-requested ballpark may use one labeled run under the checklist's exception. Errors, correct outputs and completed work still need checks. Choosing between options does not qualify.
-
-For evals, check that each trial did the task, the gap holds across trials and relevant models, and the scenarios matter. Report incomplete trials and model coverage gaps.
-
-You skipped this when a run started without the result that would change a decision, or when the evidence behind a number has no run count, no spread, or no named limiter.
-
-[Prove it works](../principle-prove-it-works/SKILL.md) checks that an output is real. This principle checks that a measurement supports its conclusion.
+For a performance number, run the [benchmark-checklist](../benchmark-checklist/SKILL.md) skill. A user-requested ballpark may use one labeled run under its exception, with errors, correct outputs and completed work still checked. For an eval result, ask whether every run did the task, whether the gap holds across trials and models, and whether the scenario matters.

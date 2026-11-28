@@ -12,7 +12,7 @@ Adapt the repository, environment and proof to your task. Invoke **poteto-mode**
 | Rebuild topic context | `/recall the checkout retry work; say which history is unavailable.` |
 | Catch up | `/ketchup` |
 | Catch up as a video | `/ketchup-video` |
-| Design before editing | `/architect design the retry state and public signatures; stop at the design checkpoint.` |
+| Design before editing | `/architect design the retry state and public signatures; show me the design before any code.` |
 | Compare designs | `/arena compare three designs for this queue. Return the selected artifact and tradeoffs.` |
 | Challenge a diff | `/interrogate this branch against main; report verified findings before applying any.` Read the Dropped list too. |
 | Check consumers | `/blast-radius this response shape change; inspect affected callers.` |

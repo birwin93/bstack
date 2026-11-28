@@ -10,7 +10,7 @@ Use these starters with your actual repository and environment. Each prompt says
 | Recover context | `/recall the refund work, then identify missing history before interpreting this report.` |
 | Catch up | `/ketchup` |
 | Catch up as a video | `/ketchup-video` |
-| Design | `/architect sketch the domain types and simplest caller. Stop at the checkpoint.` |
+| Design | `/architect sketch the domain types and simplest caller. Show me the design before any code.` |
 | Compare designs | `/arena compare three designs using this goal and constraints.` |
 | Challenge work | `/interrogate this diff against main. Report verified findings before edits.` |
 | Fix a bug | `/poteto-mode reproduce this seeded failure, fix the root cause and prove the real path.` |

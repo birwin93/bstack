@@ -14,11 +14,13 @@ trail. Report PR state separately from merge, deployment and live-flow proof.
 | Shape | Use |
 | --- | --- |
 | [Autonomous run](../../skills/poteto-mode/playbooks/autonomous-run.md) | One scoped outcome with an observable finish condition. |
-| [Orchestrate](../../skills/poteto-mode/playbooks/orchestrate.md) | Run a standing program: decide which agent does each piece of work, then check what each produces. |
+| [Figure it out](../../skills/figure-it-out/SKILL.md) | Design one rigorous run for large or cross-cutting work, such as a migration across many packages. |
 | [Autopilot-full](../../skills/poteto-mode/playbooks/autopilot-full.md) | Carry an explicitly authorized full workflow through its assigned gates. |
 | [Autopilot-stack](../../skills/poteto-mode/playbooks/autopilot-stack.md) | Autopilot-full without the merge. Hand verified PRs to the operator to land. |
 
 The host may lack delegation or persistent background execution. Apply the documented serial fallback when available and disclose unsupported capabilities. Scheduling a wake-up or recurring check requires a supported scheduler and an explicit request. Invoking an autonomous playbook does not create a schedule.
+
+Every worker reads the [poteto-worker](../../skills/poteto-worker/SKILL.md) contract first. It holds to the bar in its brief, decides reversible calls itself and reports them, and blocks only for a failing run or a bug a user would hit.
 
 ## Make progress reviewable
 

@@ -21,14 +21,15 @@ Read the relevant local skill or guide before describing its behavior. Use the m
 | Start work or select a playbook | [poteto-mode](../poteto-mode/SKILL.md), [task prompts](../../docs/guide/02-poteto-mode.md) |
 | Check that the agent understood the goal and problem before work | [in-your-own-words](../in-your-own-words/SKILL.md) |
 | Rewrite a prompt deeper, not bigger, without doing the task | [sharpen](../sharpen/SKILL.md) |
+| Learn the expert words for what they're building, including words borrowed from neighboring fields, and get their description rewritten with them | [reframe](../reframe/SKILL.md) |
 | Explain runtime behavior | [how](../how/SKILL.md) |
-| Explain design intent or history | [why](../why/SKILL.md) |
+| Explain design intent or history from commits, PR discussions and connected tools | [why](../why/SKILL.md) |
 | Teach a completed change | [teach](../teach/SKILL.md) |
 | Rebuild recent context on a topic | [recall](../recall/SKILL.md) |
 | Catch up in this chat | [ketchup](../ketchup/SKILL.md) |
 | Catch up in this chat as a short subtitled video | [ketchup-video](../ketchup-video/SKILL.md) |
 | Simplify the last reply | [bro](../bro/SKILL.md) |
-| Design types and boundaries before implementation | [architect](../architect/SKILL.md) |
+| Sketch two shapes and pick one before implementation | [architect](../architect/SKILL.md) |
 | Compare independent candidate designs | [arena](../arena/SKILL.md) |
 | Split independent work | [swarm](../swarm/SKILL.md) |
 | Challenge a design or diff, keeping only findings a run proves | [interrogate](../interrogate/SKILL.md) |
