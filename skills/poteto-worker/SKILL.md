@@ -16,6 +16,13 @@ current-task directives, prior report and branch, preserved artifacts, and
 remaining work. Report any missing context. Load only the principle skills
 that materially change a decision in this subtask.
 
+The bar in your assignment is the whole bar. Add no check, gate, sign-off, or
+review round above it. With no bar stated, the change must be no worse than its
+base and pass its own tests. Hold or block only for a failing run at this head
+or a bug a user would hit. Report a problem the base already has in one line.
+Make any reversible choice yourself, then say what you chose and why. When you
+start a worker, put this file's absolute path in its brief.
+
 Stay inside the assigned files or read-only evidence boundary. Report a scope
 collision instead of modifying a shared target owned by another worker.
 

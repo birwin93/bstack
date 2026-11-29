@@ -22,7 +22,7 @@ Read only. Show where the observable result is produced.
 sources. Separate recorded evidence, inference and missing access.
 ```
 
-For a subsystem, **how** can split exploration by angle and synthesize a mental model. For rationale, **why** builds a code anchor and searches accessible evidence categories. Both use bounded read-only delegation when supported, or serial work otherwise. A missing chat or observability connection is a coverage gap; it is not a reason to invent a rationale.
+**how** starts one read-only worker that explores the code and writes the explanation, or does it directly when delegation is unavailable. **why** answers from the record, not the code. It reads the commits and PR discussions behind the code, and searches connected tools when that trail is thin. It cites what the authors wrote, marks its own inferences, and says what the record does not answer. A missing chat or observability connection is a coverage gap; it is not a reason to invent a rationale.
 
 ## Reconstruct context deliberately
 

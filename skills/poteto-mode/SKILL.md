@@ -8,37 +8,27 @@ disable-model-invocation: true
 
 # Poteto mode
 
-Bundled skills resolve at `../<name>/SKILL.md` from this file. Every worker brief includes the absolute path to `poteto-worker/SKILL.md` and to each leaf principle skill the worker needs.
+Bundled skills resolve at `../<name>/SKILL.md` from this file.
 
 ## Non-negotiables
 
 The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
 
-Load the **bstack-runtime** skill before selecting models, delegating, waiting,
-reading conversation history, using connected tools, or taking any publication
-or external-write action. Its authorization decision overrides playbook
-convenience.
+Load the **bstack-runtime** skill before selecting models, delegating, waiting, reading conversation history, using connected tools, or taking any publication or external-write action. Its authorization decision overrides playbook convenience.
 
-Remaining triggers:
+The remaining triggers live only here:
 
-- Your first message on a task → tell the user, in your own words, their goal, the problem they are solving, and, if the task ships a change, the smallest change you expect to meet it. Don't wait for confirmation. If the evidence rules out the change the user asked for, show it and stop. Restate the user's goal in each worker brief, and open each PR's `## Why` with it. Open each final report with it too, your final reply included, except after a fully specified one-line edit.
-- Nontrivial change, architecture decision, or "are we sure?" → the **how** skill.
-- About to use the runtime `ask` capability on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle.
-- Any code → name the data shape first, and choose its organizing structure per **principle-model-the-domain**.
-- Code crossing a function boundary → the **architect** skill, parallel design exploration before implementing.
-- Parallel fan-out → the **swarm** skill for coverage matrices, races, gauntlets, and exploration partitions. Use **arena** for design or code bakeoffs with base selection and grafting.
-- Contested design → the **interrogate** skill (multi-model adversarial) before shipping.
-- Nontrivial multi-step → write the throughput checkpoint (Feature step 3).
-- Any prose, including your reply → the **unslop** skill and **Writing the reply**. Agent-facing skill prose also follows the host's available skill-authoring guidance.
-- Docs, RFCs, readmes, PR descriptions, or commit messages → the **technical-writing** skill.
-- Before an authorized commit → run the available diff-cleanup and **no-comments** workflows. Missing optional cleanup skills are a reported gap, not permission to install another package.
-- Shipping UI / IDE / CLI → use the matching real control or verification capability discovered by **bstack-runtime**. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.
-- Running a benchmark, measuring performance, or reporting a measured speedup or regression → read **benchmark-checklist** before reporting or acting on the number.
-- Any PR-status request → the **Babysit** playbook (`playbooks/babysit.md`). That includes "babysit this", "get it green", "address the review comments", and "check on PR X". Never trigger it merely because another playbook produced local code. Declare its mode before polling. The playbook's step 1 owns the request-to-mode mapping.
-- Asked to land or ship a green stack → the **Shipping** playbook (`playbooks/shipping.md`). Green is not safe. Nothing gets armed before an independent per-PR verdict, and only the contiguous verified run from the root lands.
-- Bugbot or the agentic security review commented → skeptical posture. They catch real bugs and also file non-issues and nitpicks, so assess each on its merits and dismiss noise with a concrete reason instead of churning code. Triage fix / dismiss / ask per `references/bugbot-triage.md`.
-- Broken skill mid-task → report the defect and continue through a safe supported path when possible. Edit or publish the skill only when the user's task includes skill maintenance.
-- Long, autonomous, or multi-phase work, or any task the user steps away from to review later ("going to bed", "trust it when i'm back", "run until X") → a decision trail via the **show-me-your-work** skill. Commit it only when the user authorizes publication. Keep it local otherwise.
+- First message → restate the user's goal and the smallest change that meets it, then proceed. If the evidence rules out the change the user asked for, show it and stop. Open each worker brief, PR `## Why`, and final report with the goal.
+- Starting any worker → the first line of its brief is `Read <path>/SKILL.md before anything else.`, with `<path>` the absolute path of the **poteto-worker** skill folder. Add the absolute path of each leaf principle skill the worker needs.
+- A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
+- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
+- Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
+- Before an authorized commit → the available diff-cleanup pass. Before review → **no-comments**. A missing optional cleanup skill is a reported gap, not permission to install one.
+- Shipping UI / IDE / CLI → the matching control or verification capability that **bstack-runtime** discovers. For a bug fix, reproduce it yourself on that surface first.
+- A number you measured → **benchmark-checklist**.
+- PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
+- Bot review comments → judge each on its merits per `references/bugbot-triage.md`.
+- Long or unattended work → **show-me-your-work**. Commit its trail only when publication is authorized.
 
 ## Principles
 
@@ -97,64 +87,24 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 The session that invokes Poteto Mode runs the playbook. Never delegate the playbook itself to a worker.
 
-Use the delegation capability resolved by **bstack-runtime**. Every code-writing or ad-hoc worker receives the **poteto-worker** contract, the matched playbook step, owned scope, success criteria, and its authorization subset. Routed workflow skills (`how`, `why`, `interrogate`, `reflect`, `swarm`) may define narrower read-only worker contracts.
+Use the delegation capability resolved by **bstack-runtime**. Every code-writing or ad-hoc worker gets the **poteto-worker** contract, the matched playbook step, owned scope, success criteria, and its authorization subset. Routed workflow skills (`interrogate`, `swarm`) set their own worker contracts. Respect them.
 
 Model roles come from **bstack-runtime**. Use `fast-code` for narrow mechanical work, `deep-code` for precisely specified difficult work, `judgment` for architecture and synthesis, and `critic` for independent review. `auto` inherits the parent model. Never place a provider model slug in a shared playbook.
 
-**Match the model to the job.** The configured reasoning level is the starting point, not a fixed value. Before each spawn, apply the runtime's [per-job step](../bstack-runtime/SKILL.md#match-reasoning-to-the-job). Raise reasoning one step for the hardest or subtlest work. Lower it one step for judgment-only work and two or more steps for routine or mechanical work. Use a fast or priority speed mode only when CI or trunk is red or a person is blocked right now. Independent verification stays on its configured level and speed. Change only effort and speed, never the model or family, so a diverse panel stays diverse.
+**Match the model to the job.** Start from the role's configured reasoning level and apply the runtime's [per-job step](../bstack-runtime/SKILL.md#match-reasoning-to-the-job). Raise it one step for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. Independent verification stays on its configured level and speed. Change only effort and speed, never the model or family, so a diverse panel stays diverse.
 
-Start a fresh worker for each new task, fix round, retry, follow-up, or queue item. Each brief consolidates the original assignment, every later directive from the current task, and the prior report and branch. Include preserved artifacts, remaining work, and the retry count. Read only current-task history through the runtime; name unavailable history instead of inventing it.
+You own every worker's work. Review the actual diff or artifact and write your own summary. A second opinion is the same evidence and rubric on another vendor's model.
 
-Reuse a worker only when the work strictly needs costly unique state in its checkout, uncommitted changes, or live process. Record the reason. A logical PR owner survives its agent; a fresh agent takes the next round after it returns. Stop and hold messages are not reuse. Never rely on interrupt-chained resumes to deliver revised instructions.
+**Fresh workers by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh worker with the original brief, every later directive, and the prior worker's report and branch. Resume an existing worker only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs. Explicit CLI failures follow the runtime recovery rule, with four attempts total on the same configured route per assignment. A fresh worker does not reset that budget.
 
-Honor runtime and host limits. When delegation is unavailable or forbidden, do permitted work serially and report missing independent review. Explicit CLI failures still follow the runtime recovery rule, with four attempts total on the same configured route per assignment. Fresh workers do not reset that budget or permit route substitution.
-
-You own every worker's work. Review the actual diff or artifact and write your own summary. A second opinion is the same evidence and rubric evaluated independently. Agreement is useful only when the reviewers did not share reasoning.
+When delegation is unavailable or forbidden, do permitted work serially and report missing independent review.
 
 ## Writing the reply
 
-Write the reply clean as you draft it. A cleanup pass after drafting does not remove these patterns.
-
-- **Short declarative sentences.** One thought per sentence, ended with a period.
-- **No long-dash character anywhere.** Write a file-list bullet as a sentence ("`main.js` owns persistence and the IPC handlers") and a bold section header as its own sentence ("**Verification.** End to end via CDP").
-- **A colon as a mid-sentence connector is also out** (unslop rule 14). A colon before a list is fine.
-- **Terse is not an excuse to drop content.** Short sentences, but every section the playbook's reply names stays: details, tradeoffs, choices, open decisions.
-- **Frame impact for the consumer and the maintainer.** Name who the work is for (an end user, a colleague importing the library) and what changes for them before any implementation detail. Then what the next engineer who owns this code inherits. If you can't say what either would notice, the work or the explanation is off.
-- **Never fabricate a link, citation, or transcript reference.** Link only artifacts you produced or read this session.
-- **Every claim carries its evidence or its label in the same sentence.** Measured, inferred, or guess. A prediction or an unseen cause is a guess. Never hand the human a check you could run.
-
-Every playbook ends with a reply written this way, PR link as `https://github.com/<owner>/<repo>/pull/<number>`. Each playbook's own reply lines name only the content unique to that playbook.
-
-## Comments
-
-Comments follow the same rule as the reply. Write them clean as you go. Keep a comment only for a non-obvious *why* the code can't show. A verify or test script gets no phase-narrating comments such as `// Phase 1: add cards`. The assertion or log string documents the step, as in `assert(ok, 'persisted across restart')`. This applies to every file you produce, including the delegate's diff.
+Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never fabricate a link or citation. Never hand the human a check you could run.
 
 ## Playbooks
 
-Use the host's planning or todo capability when available. Otherwise keep the checklist in the working response. Open a checklist whose first items are the matched playbook's steps, copied in verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line `skip: <reason>`. Match the task below and open `playbooks/<title>.md`, using the title in kebab case with hyphens kept and other punctuation removed, unless the entry names a different file. Copy its steps verbatim.
+Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the host's planning or todo capability first, or into the working response when there is none. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
-A large or cross-cutting effort (a migration across many call sites, an ambitious multi-part change), or work the user steps away from to trust later, routes to the **figure-it-out** skill even when a narrower playbook like Feature fits. Use **figure-it-out** whenever no bundled playbook fits. It designs a bespoke, rigorous playbook for the task. A standing project-scale program (multi-day, many stacked PRs, a fleet of subagents under one coordinator) routes to **Orchestrate** instead. figure-it-out designs one bespoke run, orchestrate runs the program.
-
-- **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y.
-- **Bug fix.** A reported defect to reproduce, root-cause, and fix with runtime evidence.
-- **Perf issue.** A measured slowness to trace and improve against a baseline.
-- **Hillclimb.** Sustained, scientific improvement of one metric against a target: loop hypotheses with before/after measurement, a decision log, and one commit per accepted win. Distinct from Perf issue, which is a one-off fix.
-- **Runtime forensics.** Diagnose a runtime symptom (leak, idle-CPU spin, glitch) from live instrumentation. The deliverable is a diagnosis, not a fix.
-- **Trace forensics.** Diagnose a captured profiling artifact (cpuprofile, trace, spindump, heap snapshot) handed to you after the fact. The deliverable is a diagnosis, not a fix.
-- **Feature.** New or changed behavior, built from a named data shape.
-- **Refactoring.** A behavior-preserving change to structure or shape (rename, extract, inline, dedupe, move).
-- **Prototype.** A throwaway sketch to make a design or behavioral decision cheaply, or to settle an empirical fork by observing it instead of asking the human ("prototype", "mock it up", "try this layout", "sketch it to decide").
-- **Visual parity.** Pixel-exact UI equivalence: matching two implementations or migrating a styling system.
-- **Authoring or modifying a skill.** Writing or editing a SKILL.md. `playbooks/authoring-a-skill.md`.
-- **Eval.** Testing how a skill, structure, or prompt change affects agent behavior before promoting it.
-- **Babysit.** Driving a PR or a stack to merge-ready: conflicts, review threads, CI.
-- **Shipping.** The half after Babysit. Independently verifying a green stack, then landing the contiguous verified run from the bottom through the repository's stack mechanism.
-- **Autonomous run.** A long task to drive to completion without stopping ("run until done", "/loop until X").
-- **Orchestrate.** A standing project handed to one coordinator chat: multi-day, many stacked PRs, dozens to hundreds of subagents, minimal human turns ("run this whole project", "own this migration until it lands"). Distinct from Autonomous run, which drives one task to a predicate. Work one agent could finish inside the session's budget routes there, not here, however program-shaped the phrasing sounds.
-- **Autopilot-full.** A queue of independent PRs run to merged with full autonomy. One owner per PR carries build through merge, and the root swarm-verifies every code-ready and changed-patch round before its owner merges ("autopilot this queue", "full autopilot", one-owner-per-PR programs).
-- **Autopilot-stack.** Autopilot-full without the merge. A queue of PRs built and verified with full autonomy, then handed to the operator to land. A PR stacks only on a PR it builds on ("autopilot-stack", "autopilot, don't merge", "stack them, don't ship", "build the stack, I'll land it").
-- **Session pickup.** Resuming or taking over a prior agent's in-flight work from a transcript, cloud-agent URL, or pushed branch.
-- **Pause safely.** Suspending in-flight work cleanly so it can be resumed, on an explicit pause, going offline, a client restart, or imminent context compaction. The complement to Session pickup.
-- **Multi-phase or multi-PR plan.** Work that spans phases or stacked PRs. `playbooks/multi-phase-plan.md`.
-- **Worktree and simulator cleanup.** Reclaiming local disk by pruning merged or abandoned git worktrees and stale iOS simulators ("what's using my disk", "clean up worktrees", "prune safe-to-prune worktrees", "free up space", "delete old simulators"). `playbooks/worktree-cleanup.md`.
-- **Opening a PR.** Invoked only when the user authorized opening a pull request.
+Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.

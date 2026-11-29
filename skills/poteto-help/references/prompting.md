@@ -21,7 +21,7 @@ Restate the task before editing.
 
 Use **recall** to rebuild a topic's recent history when the host exposes it. Use **how** for runtime behavior, **why** for rationale and **teach** for a change you need to understand. Missing history is a coverage gap, not permission to search every project.
 
-For a new interaction, try a prototype or design checkpoint first. For unfamiliar technology, request a short tutorial and a concrete experiment. Then plan independently verifiable units using what the experiment established. A plan can coordinate known work; it should not conceal unresolved design decisions.
+For a new interaction, try a prototype first, or ask architect to show the design before any code. For unfamiliar technology, request a short tutorial and a concrete experiment. Then plan independently verifiable units using what the experiment established. A plan can coordinate known work; it should not conceal unresolved design decisions.
 
 ## Steer without rewriting the task
 

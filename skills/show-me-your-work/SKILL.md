@@ -88,7 +88,7 @@ Never write into another run's log.
 
 ## Cross-model review of the trail
 
-Before handing back, start one independent read-only reviewer through **bstack-runtime** using the `critic` role when delegation is available. The reviewer reads the audit trail and current-task history, then flags what the user should scrutinize. When delegation is unavailable, perform the audit directly and disclose that independent review was unavailable.
+Before handing back, start one independent read-only reviewer through **bstack-runtime** using the `critic` role when delegation is available. Prefer a `critic` route on another vendor's model than the one that did the work. The reviewer reads the audit trail and current-task history, then flags what the user should scrutinize. When delegation is unavailable, perform the audit directly and disclose that independent review was unavailable.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.
