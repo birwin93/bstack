@@ -12,7 +12,7 @@ bstack connects engineering playbooks, specialist skills and reusable principles
 | [6. Verify and ship](06-verify-and-ship.md) | Build real-flow proof, formally verify what tests rarely reach and carry authorized work through publication. |
 | [7. Autonomous runs](07-overnight.md) | Set a trusted finish condition, authority and recovery boundaries. |
 | [8. Principles](08-principles.md) | Apply reusable rules at the decision they protect. |
-| [9. Make it yours](09-make-it-yours.md) | Capture workflows and lessons with explicit scope. |
+| [9. Make it yours](09-make-it-yours.md) | Capture workflows and lessons with explicit scope, and prune agent-facing prose. |
 | [10. Recipes and pitfalls](10-recipes-and-pitfalls.md) | Pick a starter prompt and avoid common gaps. |
 
 Invoke [poteto-help](../../skills/poteto-help/SKILL.md) for guidance, or [ketchup](../../skills/ketchup/SKILL.md) for a verified catch-up in the current chat. These two skills run only when explicitly invoked. [Poteto Mode](../../skills/poteto-mode/SKILL.md) routes engineering work.

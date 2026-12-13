@@ -20,6 +20,16 @@ For a repeatable code practice, inspect existing lint setup. An accepted lint pr
 
 Backlog proposals and filed tracker items are different states. Filing needs explicit tracker-write authority. A skill visible in the catalog that failed to trigger is a description-tuning candidate; a clear rule the agent ignored is an execution problem rather than a reason to duplicate the rule.
 
+## Prune agent-facing prose
+
+```text
+/no-prose
+```
+
+[No-prose](../../skills/no-prose/SKILL.md) audits agent-facing markdown in scope, such as `AGENTS.md`, `CLAUDE.md`, rule and skill folders, and architecture docs. It encodes mechanically enforceable claims as code, types, lints, or tests, and deletes claims that code or existing checks already enforce. If prose survives, it runs a 3-arm blinded ablation that follows the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) and deletes text that misses the pre-registered prune bar. It runs only when invoked by name.
+
+[Correct](../../skills/correct/SKILL.md) starts from recurring agent mistakes and encodes fixes. No-prose audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
+
 ## Build small supporting tools
 
 A personal workflow may benefit from a bounded local UI, CLI helper or harness. When a suitable tool-building skill is available, keep inputs narrow, state ownership clear and operations idempotent. Never put secrets into prompts, logs or shared artifacts. Remote access is optional and must use an explicitly selected environment and supported access path.
