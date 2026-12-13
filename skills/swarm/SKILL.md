@@ -8,15 +8,6 @@ disable-model-invocation: true
 
 # Swarm
 
-## Start
-
-Open a todolist with one entry per phase before launching anything.
-
-1. Frame
-2. Fan out
-3. Aggregate
-4. Report
-
 ## Phase A: Frame
 
 1. State the done predicate and the artifact or report the swarm must return.
@@ -33,11 +24,11 @@ When a worker needs a non-default branch or environment, resolve it explicitly f
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A proven defect makes the result `ISSUES`. Report every proven issue, including notes, rather than stopping at the first.
 
-If an explicit `claude` or `codex` worker route fails, apply the runtime's [recovery rule](../bstack-runtime/SKILL.md#recover-explicit-executor-failures), including three retries after the initial attempt, four attempts total on the same route. For an `auto` worker dropout, proceed with N-1 and note it.
+If an explicit `claude` or `codex` worker route fails, apply the runtime's [recovery rule](../bstack-runtime/SKILL.md#recover-explicit-executor-failures). For an `auto` worker dropout, proceed with N-1 and note it.
 
 ## Phase C: Aggregate
 
-Read the terminal results. Reject a completed result missing the exact SHAs or method required by its brief. Give one fresh replacement the consolidated brief and prior report. A second metadata miss remains an explicit gap, never a pass. This correction does not replace or reset the runtime's explicit CLI failure policy. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front. Use first pass, rank all, or best-of. Do not paste raw worker dumps.
+Read the terminal results. Reject a completed result missing the exact SHAs or method required by its brief. Give one fresh replacement the consolidated brief and prior report. A second metadata miss remains an explicit gap, never a pass. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front. Use first pass, rank all, or best-of. Do not paste raw worker dumps.
 
 ## Phase D: Report
 

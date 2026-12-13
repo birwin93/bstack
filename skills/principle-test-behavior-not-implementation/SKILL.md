@@ -1,6 +1,7 @@
 ---
 name: principle-test-behavior-not-implementation
 description: "Apply when writing, changing, reviewing, or auditing tests. Require a distinct behavioral contract, a credible defect the test catches, and an owning boundary before adding or retaining coverage."
+disable-model-invocation: true
 ---
 
 # Test behavior, not implementation
