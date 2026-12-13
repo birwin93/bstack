@@ -5,6 +5,7 @@ Adapt the repository, environment and proof to your task. Invoke **poteto-mode**
 | Goal | Prompt |
 | --- | --- |
 | Check the goal first | `/in-your-own-words` after a long or messy request, before any work starts. |
+| Learn the expert words | `/reframe <what you're building, in your own words>` |
 | Deepen a prompt | `/sharpen write a migration guide for the v2 config format.` Read the rewrite, then send it. |
 | Understand behavior | `/how explain how checkout retries preserve the idempotency key. Read only.` |
 | Understand a decision | `/why why did we choose this timeout? Cite accessible records and label inference.` |
@@ -24,6 +25,7 @@ Adapt the repository, environment and proof to your task. Invoke **poteto-mode**
 | Prove a property | `/create-formal-verification-skill prove a job never runs twice at once in the lease module, even when retries overlap.` |
 | Refresh a formal check | `/maintain-formal-verification-skill bring the lease model back in line with the code merged since its sync commit.` |
 | Capture a workflow | `/automate-me turn this approved release workflow into a personal skill; include its proof and stop conditions.` |
+| Prune agent prose | `/no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation. |
 | Capture lessons | `/reflect propose durable lessons from this task and their strongest practical enforcement.` |
 | Prepare a PR | `/poteto-mode open a PR for the verified scoped change. Describe what changed, why and the proof. Leave merge and deployment for later.` |
 

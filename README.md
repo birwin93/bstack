@@ -54,6 +54,11 @@ a past defect and accept a legitimate case. A scoped rule table records the
 owner and check. Local implementation authority carries forward. Publication,
 security changes, and broad CI policy changes need their own authority.
 
+[No-prose](skills/no-prose/SKILL.md) audits agent-facing markdown such as
+`AGENTS.md`, rules, and skills. It replaces enforceable claims with code, types,
+lints, or tests, deletes dead prose, and drops surviving text that fails a
+blinded ablation. It runs only when explicitly invoked.
+
 [Architect](skills/architect/SKILL.md) traces the systems a change touches and
 sketches two shapes. It picks the one with one owner for each piece of state,
 one way to do each task, and the least for callers to know, so an edit that
@@ -124,9 +129,11 @@ shows the check failing on a broken variant, and writes a project skill under
 [Maintain-formal-verification-skill](skills/maintain-formal-verification-skill/SKILL.md)
 brings that check back in line after the covered code changes and says whether
 each failure is drift or a bug. [Statechart](skills/statechart/SKILL.md) checks
-a TLA+ model, draws what the user sees as a Mermaid statechart, marks each state
-that breaks a rule, and gives the shortest path to each one. It needs Java and
-`tla2tools.jar`. All three run only when explicitly invoked.
+a TLA+ model or a Lean 4 proof and draws it as Mermaid. For TLA+ it marks each
+state that breaks a rule and gives the shortest path to each one. For Lean 4 it
+draws the lemma graph and proof tree and flags unproven gaps, failing steps,
+native code, and custom axioms. It needs Java and `tla2tools.jar` for TLA+, or
+Lean `v4.34.1` for proofs. All three run only when explicitly invoked.
 
 ## Development
 

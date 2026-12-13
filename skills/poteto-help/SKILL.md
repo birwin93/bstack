@@ -41,14 +41,18 @@ Read the relevant local skill or guide before describing its behavior. Use the m
 | Create or maintain a project verification harness | [create-verification-skill](../create-verification-skill/SKILL.md), [maintain-verification-skill](../maintain-verification-skill/SKILL.md) |
 | Formally verify a race, invariant or other case tests rarely reach | [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md) |
 | Bring a formal check back in line after its covered code changed | [maintain-formal-verification-skill](../maintain-formal-verification-skill/SKILL.md) |
-| Check a TLA+ model and show its owner the shortest path to each broken rule | [statechart](../statechart/SKILL.md) |
+| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [statechart](../statechart/SKILL.md) |
 | Capture a repeatable personal workflow | [automate-me](../automate-me/SKILL.md) |
 | Propose durable lessons | [reflect](../reflect/SKILL.md) |
+| Stop agents from repeating the same mistakes in this repo | [correct](../correct/SKILL.md) |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [no-prose](../no-prose/SKILL.md) |
 | Build an auditable plan for unfamiliar work | [figure-it-out](../figure-it-out/SKILL.md) |
 | Keep a decision trail during sustained work | [show-me-your-work](../show-me-your-work/SKILL.md) |
 | Improve prose | [technical-writing](../technical-writing/SKILL.md), [unslop](../unslop/SKILL.md) |
 
 Principles are under `skills/principle-<name>/SKILL.md`; playbooks are under `skills/poteto-mode/playbooks/`. Read the exact file instead of inventing a slash command for a playbook. The [guide index](../../docs/guide/README.md) connects these routes into a workflow.
+
+`correct` starts from recurring agent mistakes and encodes fixes. `no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 ## Setup and usage questions
 
