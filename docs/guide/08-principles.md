@@ -1,6 +1,6 @@
 # 8. Principles
 
-Principles are short rules applied at the decision they protect. Poteto Mode loads the relevant ones; you can name one explicitly when steering a task. The current inventory lives under `skills/principle-*/SKILL.md`.
+Principles are short rules applied at the decision they protect. Poteto Mode's index carries the gist of each and opens a leaf only when it needs more. Agents don't pick principle skills up on their own (`disable-model-invocation: true`); name one explicitly when steering a task. The current inventory lives under `skills/principle-*/SKILL.md`.
 
 | Decision | Useful principles |
 | --- | --- |

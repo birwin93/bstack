@@ -1,6 +1,6 @@
 ### Hillclimb
 
-**You own the metric and the experiment's integrity. Supervise and review. Delegate the attempts.** For sustained, iterative improvement of one measurable thing against a target. A one-off fix is Bug fix or Perf issue. This is the loop.
+**You own the metric and the experiment's integrity. Supervise and review. Delegate attempts when a separate context pays.** For sustained, iterative improvement of one measurable thing against a target. A one-off fix is Bug fix or Perf issue. This is the loop.
 
 Core discipline: one change, one measurement, keep or revert. Never stack untested changes, and never claim a win from code inspection (the **prove-it-works** principle skill).
 
@@ -9,7 +9,7 @@ Core discipline: one change, one measurement, keep or revert. Never stack untest
 3. Open the decision log via the **show-me-your-work** skill. A `decision.tsv`, one row per attempt: id, hypothesis, change, before, after, delta, tests, verdict (kept or reverted), note. Read it before each attempt. Keep it out of the tree (gitignored).
 4. Ground each hypothesis in the architecture model from step 1, so it names a specific mechanism ("defer X off the boot path because it blocks first paint"), not "try memoizing something". For a performance metric, borrow only the ordered mantras in step 2 of [Perf issue](perf-issue.md). Do not borrow its first-sufficient-win stop rule.
 5. Loop, one hypothesis per iteration:
-   - Resolve the `deep-code` role and configured limits through **bstack-runtime**. Hand the change to a worker with a tight scope. Use the runtime serial fallback when native delegation is unavailable or disallowed. Explicit-route failures follow the runtime recovery rule. Review the resulting diff. When delegation is supported and several independent hypotheses are live, use isolated worktrees within the resolved concurrency limit (the **separate-before-serializing-shared-state** principle skill).
+   - Make the change yourself, or hand it to a `deep-code` worker with a tight scope through **bstack-runtime**. Review the resulting diff. When delegation is supported and several independent hypotheses are live, use isolated worktrees within the resolved concurrency limit (the **separate-before-serializing-shared-state** principle skill).
    - Measure before and after with the frozen harness, check errors, successful work counts, and output correctness, and run the regression gate.
    - Accept only when the metric moves past noise and the gate stays green. Otherwise revert the change in full. A tweak that "might help" is not kept.
    - Log every accepted or reverted fix. When commits are authorized, use one commit per accepted fix and stage only the files you changed (`git add <files>`, never `-A`).

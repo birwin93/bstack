@@ -8,8 +8,6 @@ disable-model-invocation: true
 
 # Arena
 
-Open a todolist with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
-
 ## Phase A: Frame
 
 Every candidate gets the same prompt, so the prompt is the contract.
@@ -23,7 +21,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 Start independent candidates through the runtime within its limits. Give each the task, grounding path, owned output path and **poteto-worker** contract. Require the artifact and a short rationale naming alternatives and rejections. Without parallel delegation, run serially with the same rubric.
 
-If an explicit `claude` or `codex` candidate or judge route fails, apply the runtime's [recovery rule](../bstack-runtime/SKILL.md#recover-explicit-executor-failures), including up to three retries for recoverable errors. For an `auto` candidate dropout, proceed with N-1 and note the dropout in the synthesis record. If dropouts leave fewer than two candidates when more than one was planned, add candidates until there are two. Run each added candidate on a role that already ran, or on `auto` when none did, and note it in the synthesis record.
+If an explicit `claude` or `codex` candidate or judge route fails, apply the runtime's [recovery rule](../bstack-runtime/SKILL.md#recover-explicit-executor-failures). For an `auto` candidate dropout, proceed with N-1 and note the dropout in the synthesis record. If dropouts leave fewer than two candidates when more than one was planned, add candidates until there are two. Run each added candidate on a role that already ran, or on `auto` when none did, and note it in the synthesis record.
 
 ## Phase C: Cross-judge
 

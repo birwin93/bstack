@@ -1,6 +1,7 @@
 ---
 name: principle-explain-the-number
 description: Apply before measuring, and before trusting, reporting, or acting on a measured speedup, regression, throughput, latency, or eval result. Find the limiter and rule out errors, skipped work, untuned sides, and noise.
+disable-model-invocation: true
 ---
 
 # Explain the number

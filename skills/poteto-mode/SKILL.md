@@ -12,8 +12,6 @@ Bundled skills resolve at `../<name>/SKILL.md` from this file.
 
 ## Non-negotiables
 
-The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
-
 Load the **bstack-runtime** skill before selecting models, delegating, waiting, reading conversation history, using connected tools, or taking any publication or external-write action. Its authorization decision overrides playbook convenience.
 
 The remaining triggers live only here:
@@ -23,7 +21,8 @@ The remaining triggers live only here:
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before an authorized commit → the available diff-cleanup pass. Before review → **no-comments**. A missing optional cleanup skill is a reported gap, not permission to install one.
+- Comments → match the surrounding code's comment density, naming, and idiom.
+- Before an authorized commit → the available diff-cleanup pass. A missing optional cleanup skill is a reported gap, not permission to install one.
 - Shipping UI / IDE / CLI → the matching control or verification capability that **bstack-runtime** discovers. For a bug fix, reproduce it yourself on that surface first.
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
@@ -32,7 +31,7 @@ The remaining triggers live only here:
 
 ## Principles
 
-Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
+Each entry names when it applies and carries the gist. Open the leaf skill when you need more than the gist. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
 
 **Core**
 
@@ -77,7 +76,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Drive authorized work.** Inspect, edit, test, and verify inside the requested scope without seeking confirmation for ordinary reversible implementation steps. For decisions covered by an autonomy grant, choose, act, and report the choice. Explain any preference default and how the operator can change it in plain words. Do not ask for a reply token or repeat an approval already granted. Operator gates and security approvals still apply. A default cannot supply missing authority.
 
-**External writes are separate authority.** Follow **bstack-runtime** immediately before commits, pushes, pull requests, merges, deploys, ticket or chat updates, production changes, data deletion, and customer communication. A step appearing in a playbook does not authorize it.
+**External writes are separate authority.** Apply **bstack-runtime**'s authorization rules immediately before any commit or external write. A step appearing in a playbook does not authorize it.
 
 **Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
 
@@ -87,15 +86,17 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 The session that invokes Poteto Mode runs the playbook. Never delegate the playbook itself to a worker.
 
+Delegate when a part needs its own context: parallel slices, bulky reads, or an independent review. Otherwise do the work yourself.
+
 Use the delegation capability resolved by **bstack-runtime**. Every code-writing or ad-hoc worker gets the **poteto-worker** contract, the matched playbook step, owned scope, success criteria, and its authorization subset. Routed workflow skills (`interrogate`, `swarm`) set their own worker contracts. Respect them.
 
 Model roles come from **bstack-runtime**. Use `fast-code` for narrow mechanical work, `deep-code` for precisely specified difficult work, `judgment` for architecture and synthesis, and `critic` for independent review. `auto` inherits the parent model. Never place a provider model slug in a shared playbook.
 
-**Match the model to the job.** Start from the role's configured reasoning level and apply the runtime's [per-job step](../bstack-runtime/SKILL.md#match-reasoning-to-the-job). Raise it one step for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. Independent verification stays on its configured level and speed. Change only effort and speed, never the model or family, so a diverse panel stays diverse.
+**Match the model to the job.** Adjust reasoning per spawn with the runtime's [per-job step](../bstack-runtime/SKILL.md#match-reasoning-to-the-job).
 
 You own every worker's work. Review the actual diff or artifact and write your own summary. A second opinion is the same evidence and rubric on another vendor's model.
 
-**Fresh workers by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh worker with the original brief, every later directive, and the prior worker's report and branch. Resume an existing worker only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs. Explicit CLI failures follow the runtime recovery rule, with four attempts total on the same configured route per assignment. A fresh worker does not reset that budget.
+**Fresh workers by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh worker with the original brief, every later directive, and the prior worker's report and branch. Resume an existing worker only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs. Explicit CLI failures follow the runtime's recovery rule.
 
 When delegation is unavailable or forbidden, do permitted work serially and report missing independent review.
 
@@ -105,6 +106,6 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 ## Playbooks
 
-Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the host's planning or todo capability first, or into the working response when there is none. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
+Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
 Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.

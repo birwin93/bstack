@@ -30,12 +30,9 @@ Produce the requested artifact and direct verification evidence. Do not commit,
 push, open or modify pull requests, merge, deploy, or write to external systems
 unless the assignment explicitly authorizes that exact action.
 
-Use a fresh worker for new tasks, fix rounds, retries, and follow-ups, as defined
-in [Poteto mode's worker lifecycle](../poteto-mode/SKILL.md#subagents).
-Retain an existing worker only for costly unique checkout, uncommitted, or
-live-process state. Preserve the same configured route and attempt count on
-retries. The runtime allows four attempts total per explicit CLI assignment;
-a fresh agent does not replenish them. Stop or hold means zero writes now.
+Start workers of your own under
+[Poteto mode's worker lifecycle](../poteto-mode/SKILL.md#subagents). Retries
+follow the runtime's recovery rule. Stop or hold means zero writes now.
 
 Record exact SHAs and the requested measurement method in verification reports.
 Report every proven defect, including defects first described as notes. For a

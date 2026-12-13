@@ -68,9 +68,9 @@ design runs [arena](skills/arena/SKILL.md) instead.
 ## Verify autonomous work in rounds
 
 [Autopilot-full](skills/poteto-mode/playbooks/autopilot-full.md) assigns an owner
-to each independent change. Root verification starts at the code-ready head,
-then repeats when a fix changes the patch. A clean verdict applies only to the
-verified patch. Merge-ready also requires the playbook's review and CI gates
+to each independent change. One independent check runs at the code-ready head,
+and later heads reuse it unless the behavior changes. A clean verdict applies
+only to the verified patch. Merge-ready also requires the playbook's review and CI gates
 and explicit merge authority. [Autopilot-stack](skills/poteto-mode/playbooks/autopilot-stack.md)
 is Autopilot-full without the merge. It stops at verified PRs for the operator
 to land, and stacks a PR only on a PR it builds on.

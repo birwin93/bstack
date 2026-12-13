@@ -151,49 +151,14 @@ retry.
 
 ## Recover explicit executor failures
 
-For a recoverable `claude` or `codex` failure, retry the same route up to three
-times after the initial attempt, four attempts total per worker assignment.
-Do not ask permission for these retries. Keep the executor, model, reasoning,
-scope, and existing authorization. Record the attempt count, concrete error,
-and correction in the task's working record; respawning or resuming does not
-reset the budget. A tool yield or progress poll is not a failed attempt.
-
-Before retrying, inspect the failure and fix its cause when possible:
-
-- Missing stdin, bad quoting, wrong working directory, or an incorrect launch
-  option: repair the invocation and resend the complete prompt.
-- A worker launched read-only for authorized local edits, or a needed tool
-  omitted from the launch: correct the worker's mode or scoped tool allowance
-  within the authority already granted by the task and host.
-- A transient connection, rate-limit, or provider error: honor provider retry
-  guidance and use increasing delays between attempts. Missing or malformed
-  final output also warrants a retry after inspecting the process result.
-
-Before each retry, confirm the previous process has exited and inspect any
-artifacts or side effects. Preserve completed work and retry only unfinished
-work. If an external mutation may have succeeded, verify its outcome before
-replaying it; an unknown outcome is a reason to stop, not to duplicate it.
-
-Stop early for failures a same-route retry cannot fix: missing credentials
-that require user login, a confirmed unavailable model or reasoning level,
-an unavailable host capability, or a genuine access or policy denial. Do not
-weaken host restrictions, override an explicit deny, enable bypass flags, or
-change persistent permission settings to make a retry succeed. A mistaken
-worker launch mode is distinct from an actual denial of authority.
-
-After three unsuccessful retries, or a nonrecoverable failure, stop the
-dependent workflow and report the role, executor, model, attempts, concrete
-error, preserved artifacts, and unfinished steps. Continue independent
-authorized work when useful. Do not switch routes, inherit the parent model,
-do the failed assignment yourself, shrink the panel, or claim completion with
-missing required review. Ask only for the specific access or decision needed
-to unblock the remaining work.
-
-This rule takes precedence over serial execution, dropout, and unavailable
-delegation fallbacks in consuming skills and playbooks. Check exit status,
-provider error indicators, final output, and required tool access; a zero exit
-code alone does not establish success. Ordinary findings from a completed
-review or failing project tests are task results, not executor failures.
+A recoverable `claude` or `codex` failure gets up to four attempts total per
+worker assignment, on the same executor, model, reasoning, scope, and
+authorization. Fix the cause before each retry. Respawning does not reset the
+count. After the last attempt, or a failure a retry cannot fix, stop the
+dependent work and report it. Never switch routes, inherit the parent model, or
+do the failed assignment yourself. Read the full procedure in
+[references/executors.md](references/executors.md#recovery) before the first
+retry.
 
 ## Authorization
 
