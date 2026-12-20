@@ -49,15 +49,19 @@ upstream pstack changes. It is not part of the installed bundle.
 
 ## Install locally
 
-Link the bundle into `~/.agents/skills`:
+Make `~/.agents/skills` match this checkout's `skills/` folder:
 
 ```sh
-./scripts/link-skills.sh
+./scripts/sync-skills.sh --dry-run   # list what it would link and remove
+./scripts/sync-skills.sh
 ```
 
-Pass a skills directory as an argument to use another location. The installer
-refuses to replace an existing skill with the same name. Symlinks keep a
-development checkout current as this repository changes.
+It links each skill that is missing, and removes links that point into this
+checkout's `skills/` folder at a skill that no longer exists. It never touches
+real folders, files, or links that point anywhere else, and it refuses to
+replace an existing skill with the same name. Pass a skills directory as an
+argument to use another location. Symlinks keep the checkout current as this
+repository changes.
 
 ## Development
 

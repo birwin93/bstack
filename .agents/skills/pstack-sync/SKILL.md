@@ -7,7 +7,7 @@ description: Review upstream pstack changes, propose adaptations, track review c
 
 Review new work in the original `cursor/plugins` pstack directory without
 blindly copying it into bstack. This is a maintainer workflow. Do not add this
-skill to the public `skills/` bundle or expose it through `link-skills.sh`.
+skill to the public `skills/` bundle or expose it through `sync-skills.sh`.
 
 ## Inspect the upstream range
 
