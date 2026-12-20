@@ -28,11 +28,18 @@ Try these in order. Write down why a stronger level does not fit before you move
 4. **Behavior test.** Assert what callers can observe, so the test fails when the behavior breaks and survives internal changes.
 5. **Prose.** Only for judgment no check can decide. Put it in the narrowest file that applies, with an example of the failure.
 
+## Start from the presets
+
+For TypeScript, adopt [the preset](presets/typescript/) before writing custom rules. Its lint config and strict `tsconfig` reject `any`, `as` casts, non-null `!`, untyped data flowing past a parse, a `switch` that misses a union variant, and unused code. Spread `eslint.config.mjs` into the repository's config and extend `tsconfig.strict.json`, then fix or baseline what it finds. For other languages, turn on the same checks in the strict type checker and linter the repository already uses, and prove each one.
+
+Replacing an API? In the same change, add a lint ban on the old one whose message names the new one, such as `no-restricted-imports` or `no-restricted-syntax`. Migrate every caller until the ban passes, then delete the old API. Do not keep compatibility shims for internal callers.
+
 ## Prove it
 
-For every new check, show three runs:
+For every new check, show four runs:
 
 - a real past defect, or a faithful fixture of it, fails for the intended reason (use the `verify` skill's `must-fail` script);
+- the same mistake written another way also fails, or the report says the check misses it;
 - the corrected code passes;
 - a legitimate contrasting case passes.
 

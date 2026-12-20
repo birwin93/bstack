@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Compare two sets of measured trials and say whether the gap is real.
+
+  compare-runs BASELINE.txt CANDIDATE.txt [--higher-is-better] [--min-trials N]
+
+Each file holds one number per line from interleaved runs. Exits 0 only for a
+measurable difference: at least N trials per side (default 5) and ranges that
+do not overlap. Exits 1 for "no measurable difference" or "too few trials".
+"""
+from __future__ import annotations
+
+import argparse
+import statistics
+import sys
+from pathlib import Path
+
+
+def trials(path: str) -> list[float]:
+    values = []
+    for number, line in enumerate(Path(path).read_text().splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        try:
+            values.append(float(line))
+        except ValueError:
+            sys.exit(f"compare-runs: {path}:{number}: not a number: {line!r}")
+    return values
+
+
+def describe(name: str, values: list[float]) -> str:
+    return f"{name}: median {statistics.median(values):g}, range {min(values):g} to {max(values):g}, {len(values)} trials"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("baseline")
+    parser.add_argument("candidate")
+    parser.add_argument("--higher-is-better", action="store_true")
+    parser.add_argument("--min-trials", type=int, default=5)
+    args = parser.parse_args()
+
+    base, cand = trials(args.baseline), trials(args.candidate)
+    if not base or not cand:
+        print("verdict: too few trials (a side has none)")
+        return 1
+    print(describe("baseline", base))
+    print(describe("candidate", cand))
+
+    if min(len(base), len(cand)) < args.min_trials:
+        print(f"verdict: too few trials (need {args.min_trials} per side)")
+        return 1
+    if max(base) >= min(cand) and max(cand) >= min(base):
+        print("verdict: no measurable difference (the ranges overlap)")
+        return 1
+
+    change = (statistics.median(cand) - statistics.median(base)) / statistics.median(base) * 100
+    better = (change > 0) == args.higher_is_better
+    print(f"verdict: candidate is {'better' if better else 'worse'} by {abs(change):.1f}% at the median")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
