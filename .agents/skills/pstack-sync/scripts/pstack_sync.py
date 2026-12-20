@@ -59,7 +59,7 @@ def repository_root(candidate: str) -> Path:
     actual = Path(result.stdout.strip()).resolve()
     if actual != root:
         raise SyncError(f"run from repository root {actual}")
-    if not (root / "skills" / "poteto-mode" / "SKILL.md").is_file():
+    if not (root / "skills" / "verify" / "SKILL.md").is_file():
         raise SyncError(f"{root} does not look like the bstack repository")
     return root
 

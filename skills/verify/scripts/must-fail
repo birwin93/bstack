@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Prove a check can fail: run it and succeed only when it fails.
+#   must-fail [--patch FILE] [--expect REGEX] -- COMMAND [ARGS...]
+# --patch applies FILE to the working tree for the run and always reverts it.
+# --expect requires the failing output to match REGEX (extended grep syntax).
+set -uo pipefail
+
+usage() {
+  echo "usage: must-fail [--patch FILE] [--expect REGEX] -- COMMAND [ARGS...]" >&2
+  exit 64
+}
+
+patch=""
+expect=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --patch) [[ $# -ge 2 ]] || usage; patch="$2"; shift 2 ;;
+    --expect) [[ $# -ge 2 ]] || usage; expect="$2"; shift 2 ;;
+    --) shift; break ;;
+    *) usage ;;
+  esac
+done
+[[ $# -gt 0 ]] || usage
+
+if [[ -n "${patch}" ]]; then
+  patch="$(cd "$(dirname "${patch}")" && pwd)/$(basename "${patch}")"
+  if ! git apply --check "${patch}"; then
+    echo "must-fail: patch does not apply: ${patch}" >&2
+    exit 2
+  fi
+  git apply "${patch}"
+  trap 'git apply -R "${patch}"' EXIT
+fi
+
+output="$(mktemp)"
+"$@" >"${output}" 2>&1
+status=$?
+cat "${output}"
+
+if [[ ${status} -eq 0 ]]; then
+  echo "must-fail: FAIL, the check passed: $*" >&2
+  rm -f "${output}"
+  exit 1
+fi
+if [[ -n "${expect}" ]] && ! grep -Eq -- "${expect}" "${output}"; then
+  echo "must-fail: FAIL, the check failed (exit ${status}) but not for the expected reason: ${expect}" >&2
+  rm -f "${output}"
+  exit 1
+fi
+rm -f "${output}"
+echo "must-fail: OK, the check failed as intended (exit ${status})" >&2
+exit 0

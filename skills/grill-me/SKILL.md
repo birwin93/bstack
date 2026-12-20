@@ -34,7 +34,7 @@ If the user skips a question, ask it again next round. An unanswered question is
 
 ## Facts are yours, decisions are theirs
 
-Finding facts is your job, never the user's. When a frontier question needs a fact from the environment, such as files, code, tools or current state, look it up before asking. If the host can delegate, send the lookup to a helper through [bstack-runtime](../bstack-runtime/SKILL.md) and keep going: a running lookup is an unsettled prerequisite, so only the questions downstream of it wait. Ask the rest of the frontier now.
+Finding facts is your job, never the user's. When a frontier question needs a fact from the environment, such as files, code, tools or current state, look it up before asking. If the host can delegate, send the lookup to a helper and keep going: a running lookup is an unsettled prerequisite, so only the questions downstream of it wait. Ask the rest of the frontier now.
 
 Decisions belong to the user. Put each one to them and wait.
 

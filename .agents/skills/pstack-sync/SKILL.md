@@ -7,7 +7,7 @@ description: Review upstream pstack changes, propose adaptations, track review c
 
 Review new work in the original `cursor/plugins` pstack directory without
 blindly copying it into bstack. This is a maintainer workflow. Do not add this
-skill to the public `skills/` bundle or expose it through `link-skills.sh`.
+skill to the public `skills/` bundle or expose it through `sync-skills.sh`.
 
 ## Inspect the upstream range
 
@@ -38,17 +38,21 @@ command. Read the relevant upstream diffs and compare them with the
 current bstack implementation by behavior and intent, not by matching file
 names.
 
-Default to adopting upstream changes, including workflow simplification, prose
-shortening, and punctuation edits. Existing bstack behavior is not a reason to
-reject an upstream change. Adapt host-specific mechanics through bstack's
-runtime, and identify concrete correctness concerns separately. Skip clearly
-Cursor-specific components.
+bstack keeps a smaller set than pstack: `verify`, `encode` and `interrogate`,
+plus a few utilities. Many upstream skills map into one of those three, such as
+benchmark-checklist, statechart and the verification skills into `verify`,
+and correct and no-prose into `encode`. Adopt upstream changes to that
+behavior, including simplification, prose shortening and punctuation edits.
+Existing bstack behavior is not a reason to reject them. Skip changes to
+Poteto Mode, its playbooks, principles, the runtime, panels, arena and swarm,
+which bstack removed in favor of checks that run. Identify concrete
+correctness concerns separately. Skip clearly Cursor-specific components.
 
 Replace every `pending` disposition in the manifest with:
 
 - `port`: host-neutral behavior bstack should adopt directly;
-- `adapt`: useful behavior that needs bstack's host-neutral runtime,
-  authorization, model-role, or verification conventions;
+- `adapt`: useful behavior that needs a new home in bstack's merged skills or
+  its host-neutral conventions;
 - `covered`: bstack already has the behavior or a stronger equivalent;
 - `skip`: clearly Cursor-specific APIs, hardcoded model selections, installation
   details, or plugin packaging without a host-neutral equivalent.
@@ -128,5 +132,5 @@ Run `python3 scripts/validate_skills.py --base HEAD`. It also checks Markdown
 regressions. Duplicate headings and changed code blocks are review notices,
 not proof of an error. For the full report, run
 `python3 scripts/check_markdown.py --base HEAD`. Use another Git base when the
-port spans committed work, and exercise changed workflow decisions through the
-skill-authoring playbook.
+port spans committed work, and exercise changed workflow decisions on a real
+task that loads the changed skill.

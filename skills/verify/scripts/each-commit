@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Run a check on every commit in BASE..HEAD, each in a clean throwaway
+# checkout, and fail if any commit fails it.
+#   each-commit BASE -- COMMAND [ARGS...]
+# The command runs from the checkout root without GIT_DIR, GIT_WORK_TREE or
+# GIT_INDEX_FILE, so a test suite that makes its own git repos cannot write
+# into this one. Put any setup the check needs (installs, builds) in COMMAND.
+set -uo pipefail
+
+if [[ $# -lt 3 || "$2" != "--" ]]; then
+  echo "usage: each-commit BASE -- COMMAND [ARGS...]" >&2
+  exit 64
+fi
+base="$1"
+shift 2
+
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+commits="$(git rev-list --reverse "${base}..HEAD")" || exit 2
+if [[ -z "${commits}" ]]; then
+  echo "each-commit: no commits in ${base}..HEAD" >&2
+  exit 2
+fi
+
+scratch="$(mktemp -d)"
+trap 'git worktree prune; rm -rf "${scratch}"' EXIT
+failed=0
+for commit in ${commits}; do
+  checkout="${scratch}/${commit}"
+  git worktree add --quiet --detach "${checkout}" "${commit}"
+  subject="$(git log -1 --format='%h %s' "${commit}")"
+  log="${scratch}/${commit}.log"
+  if (cd "${checkout}" && "$@") >"${log}" 2>&1; then
+    echo "pass  ${subject}"
+  else
+    echo "FAIL  ${subject}"
+    sed 's/^/      /' "${log}" | tail -20
+    failed=$((failed + 1))
+  fi
+  git worktree remove --force "${checkout}"
+done
+
+if [[ ${failed} -ne 0 ]]; then
+  echo "each-commit: ${failed} commit(s) failed" >&2
+  exit 1
+fi
