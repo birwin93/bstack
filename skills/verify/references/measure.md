@@ -32,7 +32,7 @@ A claimed difference is inconclusive when the limiter is unknown, a side is untu
 
 For a perf fix or a sustained climb toward a target:
 
-1. Freeze one repeatable command that prints the metric, error counts and successful work counts. Prove it separates the slow case from an easy one, and record the baseline and a green run of the regression tests before any change.
+1. Freeze one repeatable command that prints the metric, error counts and successful work counts. Prove it separates the slow case from an easy one, and record the baseline and a green run of the required checks before any change.
 2. Try the cheapest strategy the profile supports first: don't do it, don't do it again, do less, do it later, do it when nobody is waiting, do it concurrently, do it cheaper.
-3. One change, one measurement, keep or revert. Keep a change only when the metric moves past run-to-run noise and the regression tests stay green. Revert everything else in full.
+3. One change, one measurement, keep or revert. Keep a change only when the metric moves past run-to-run noise and the required checks stay green. Revert everything else in full.
 4. Report baseline, final, delta, trials, and each kept change.

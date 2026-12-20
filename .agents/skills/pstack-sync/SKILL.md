@@ -40,7 +40,7 @@ names.
 
 bstack keeps a smaller set than pstack: `verify`, `encode` and `interrogate`,
 plus a few utilities. Many upstream skills map into one of those three, such as
-tdd, benchmark-checklist, statechart and the verification skills into `verify`,
+benchmark-checklist, statechart and the verification skills into `verify`,
 and correct and no-prose into `encode`. Adopt upstream changes to that
 behavior, including simplification, prose shortening and punctuation edits.
 Existing bstack behavior is not a reason to reject them. Skip changes to

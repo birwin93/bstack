@@ -5,7 +5,7 @@ description: "Use for \"interrogate\", \"adversarial review\", \"multi-model rev
 
 # Interrogate
 
-Adversaries try to break a change or a design. A finding survives only when a run proves it, and each surviving finding is a failing test or repro the change must answer. Report the findings. Do not apply fixes.
+Adversaries try to break a change or a design. A finding survives only when a run proves it, and each surviving finding is a failing check or repro the change must answer. Report the findings. Do not apply fixes.
 
 ## Frame
 
@@ -31,5 +31,5 @@ Rerun each finding's command yourself. Keep it when the output shows the failure
 
 - **Intent**: the restatement.
 - **Safety fact**: proven by a run, disproven, or unproven.
-- **Findings**: for each, the command, its output, how it breaks the intent, and which adversaries found it. Write it as a test the fix must turn green. Say "no verified findings" when none survive.
+- **Findings**: for each, the command, its output, how it breaks the intent, and which adversaries found it. Write it as a check the fix must turn green. Say "no verified findings" when none survive.
 - **Dropped**: for each adversary, the count of dropped findings and why.

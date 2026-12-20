@@ -24,9 +24,10 @@ MIT license in [LICENSE](LICENSE).
 The core:
 
 - [verify](skills/verify/SKILL.md) proves a change with a check that runs and
-  can fail. It covers failing-test-first bug fixes, the `must-fail` script,
-  measurement, app harnesses, and formal checks with the statechart tool for
-  TLA+ and Lean 4.
+  can fail. It prefers types and lint, real end-to-end runs, property tests,
+  deterministic evals and formal models over piles of unit tests, and covers
+  the `must-fail` script, measurement, app harnesses, and the statechart tool
+  for TLA+ and Lean 4.
 - [encode](skills/encode/SKILL.md) turns a rule or a repeated mistake into a
   type, lint, test or CI check, proves it fails on the mistake, and deletes the
   prose it replaces.
