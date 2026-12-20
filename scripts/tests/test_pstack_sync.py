@@ -61,7 +61,7 @@ class PortTests(unittest.TestCase):
         (self.upstream / "pstack/skills/removed/SKILL.md").unlink()
         self.head = commit(self.upstream)
         write(self.root, self.target, self.old)
-        write(self.root, "skills/poteto-mode/SKILL.md", "Fixture\n")
+        write(self.root, "skills/verify/SKILL.md", "Fixture\n")
         write(self.root, "skills/removed/SKILL.md", "Retired instruction.\n")
         commit(self.root)
         self.snapshot = {"base_commit": self.base, "head_commit": self.head,
