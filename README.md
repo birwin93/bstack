@@ -46,7 +46,7 @@ Utilities:
   standard.
 
 The `ios-sim` skill, for building Apple apps and running iOS simulators, lives with
-its scripts in [ios-utils](https://github.com/justbecauselabs/ios-utils).
+its scripts in [ios-sim](https://github.com/justbecauselabs/ios-sim).
 
 `.agents/skills/pstack-sync` is a repo-local maintainer skill for reviewing
 upstream pstack changes. It is not part of the installed bundle.
