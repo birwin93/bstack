@@ -36,6 +36,9 @@ The core:
 
 Utilities:
 
+- [ios-sim](skills/ios-sim/SKILL.md) builds Apple apps and runs iOS simulators
+  without agents on one Mac starving each other: one build slot, a simulator cap,
+  a simulator per checkout, UI driving and cleanup.
 - [how](skills/how/SKILL.md) explains how code works, and teaches it when asked.
 - [why](skills/why/SKILL.md) explains why code is the way it is, from the record.
 - [recall](skills/recall/SKILL.md) rebuilds recent working context.

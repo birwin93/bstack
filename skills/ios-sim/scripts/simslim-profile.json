@@ -1,0 +1,1 @@
+{ "name": "ios-sim", "except": ["store", "photos"] }

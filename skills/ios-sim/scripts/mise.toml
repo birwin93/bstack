@@ -1,0 +1,4 @@
+[tools]
+"github:cpisciotta/xcbeautify" = "3.2.1"
+"github:cameroncooke/AXe" = { version = "2.2.0", asset_pattern = "AXe-macOS-v*-universal.tar.gz" }
+"github:MobAI-App/simslim" = { version = "0.16.0", asset_pattern = "simslim-v*-macos-arm64.tar.gz" }

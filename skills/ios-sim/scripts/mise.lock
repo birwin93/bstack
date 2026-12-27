@@ -1,0 +1,20 @@
+[[tools."github:MobAI-App/simslim"]]
+version = "0.16.0"
+backend = "github:MobAI-App/simslim"
+"platforms.macos-arm64" = { checksum = "sha256:3624ae9ed9fe22f9ad74f50ef29d37ed90f7e99eaf49b4c9e62c7b19ac0d72ad", url = "https://github.com/MobAI-App/simslim/releases/download/v0.16.0/simslim-v0.16.0-macos-arm64.tar.gz", url_api = "https://api.github.com/repos/MobAI-App/simslim/releases/assets/854839178"}
+
+[tools."github:MobAI-App/simslim".options]
+asset_pattern = "simslim-v*-macos-arm64.tar.gz"
+
+[[tools."github:cameroncooke/AXe"]]
+version = "2.2.0"
+backend = "github:cameroncooke/AXe"
+"platforms.macos-arm64" = { checksum = "sha256:456772eeec29cc3a4bcdf7f8fa46dfea39aa5e21350feea027e7e7c2f1c76922", url = "https://github.com/cameroncooke/AXe/releases/download/v2.2.0/AXe-macOS-v2.2.0-universal.tar.gz", url_api = "https://api.github.com/repos/cameroncooke/AXe/releases/assets/790500282"}
+
+[tools."github:cameroncooke/AXe".options]
+asset_pattern = "AXe-macOS-v*-universal.tar.gz"
+
+[[tools."github:cpisciotta/xcbeautify"]]
+version = "3.2.1"
+backend = "github:cpisciotta/xcbeautify"
+"platforms.macos-arm64" = { checksum = "sha256:ed32972e41bc3aa19588f8b0f4a0209ef70c663ad60bbf4ad84a2de73355d637", url = "https://github.com/cpisciotta/xcbeautify/releases/download/3.2.1/xcbeautify-3.2.1-arm64-apple-macosx.zip", url_api = "https://api.github.com/repos/cpisciotta/xcbeautify/releases/assets/388376615"}
