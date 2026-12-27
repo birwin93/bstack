@@ -45,23 +45,26 @@ Utilities:
   [technical-writing](skills/technical-writing/SKILL.md) set the writing
   standard.
 
+The `ios-sim` skill, for building Apple apps and running iOS simulators, lives with
+its scripts in [ios-utils](https://github.com/justbecauselabs/ios-utils).
+
 `.agents/skills/pstack-sync` is a repo-local maintainer skill for reviewing
 upstream pstack changes. It is not part of the installed bundle.
 
 ## Install locally
 
-Make `~/.agents/skills` match this checkout's `skills/` folder:
+Link this checkout's skills into `~/.agents/skills` and `~/.claude/skills`:
 
 ```sh
-./scripts/sync-skills.sh --dry-run   # list what it would link and remove
-./scripts/sync-skills.sh
+./scripts/link-skills.sh --dry-run   # list what it would link and remove
+./scripts/link-skills.sh
 ```
 
 It links each skill that is missing, and removes links that point into this
 checkout's `skills/` folder at a skill that no longer exists. It never touches
 real folders, files, or links that point anywhere else, and it refuses to
-replace an existing skill with the same name. Pass a skills directory as an
-argument to use another location. Symlinks keep the checkout current as this
+replace an existing skill with the same name. Pass one or more
+directories as arguments to use those instead. Symlinks keep the checkout current as this
 repository changes.
 
 ## Development
