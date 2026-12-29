@@ -1,9 +1,9 @@
 ---
-name: ui-craft
+name: designer
 description: Rules for app screens in any project. Say each thing once, cut text that does no work, use a few text roles with clear contrast, let spacing group things, use icons for inline actions, simplify before you add a place, and build from one set of components that checks keep. Also covers how to run a design pass. Use it when you design, mock, build, restyle or review UI.
 ---
 
-# UI craft
+# Designer
 
 A screen works when a reader looks at it once and knows three things: what it is, what needs them, and what to press. Most fixes remove something.
 
