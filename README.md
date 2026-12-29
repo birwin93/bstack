@@ -41,6 +41,8 @@ Utilities:
 - [recall](skills/recall/SKILL.md) rebuilds recent working context.
 - [grill-me](skills/grill-me/SKILL.md) interviews you until a plan is settled.
 - [bro](skills/bro/SKILL.md) rewrites the last reply in plain words.
+- [ui-craft](skills/ui-craft/SKILL.md) sets the rules for app screens and
+  how to run a design pass.
 - [unslop](skills/unslop/SKILL.md) and
   [technical-writing](skills/technical-writing/SKILL.md) set the writing
   standard.
