@@ -7,6 +7,8 @@ description: Rules for app screens in any project. Say each thing once, cut text
 
 A screen works when a reader looks at it once and knows three things: what it is, what needs them, and what to press. Most fixes remove something.
 
+Before you design, write one sentence that says what the person came to understand or do. Then build the simplest complete way to get there.
+
 ## Say each thing once
 
 - Put each fact in one place. A count goes in the header or the subtitle, not both. An item shows as a card or as a chip, not both.
@@ -41,7 +43,6 @@ A screen works when a reader looks at it once and knows three things: what it is
 - Give a section title room above it, and keep it close to its first row.
 - Give any list of more than about 6 rows section headings.
 - Cap the width of reading text, at about 700 to 900px with fixed gutters. Match the app the owner compares yours to.
-- Make hit targets comfortable. Inline actions inside text can be smaller.
 - Align an icon to the line box of its text. Don't nudge it with pixel margins.
 
 ## Controls and layout
@@ -57,6 +58,7 @@ A screen works when a reader looks at it once and knows three things: what it is
 ## Simplify before you add
 
 - Before you propose a new screen, tab, column or setting, look for something to fold in or remove. Owners accept simplifications far more often than new places.
+- Before you finish a screen, imagine it without its busiest element. If nothing gets harder to understand or do, remove the element and repeat the test.
 - Replace things completely. Delete the old component, its styles and its route in the same change.
 
 ## One set of components, kept by checks
@@ -65,6 +67,21 @@ A screen works when a reader looks at it once and knows three things: what it is
 - Take every icon from one set, at one stroke width and one size per use.
 - When you remove a pattern, add a check in the same change so the pattern can't return. The check can be a lint rule, a banned import or a count that only goes down. The **encode** skill covers how.
 - For a refactor that must not change the look, pixel-diff the app before and after. For a visible change, show before and after pictures.
+
+## Review a screen
+
+Check the real screen with real content, in light and dark, at narrow and wide widths:
+
+- **Contrast.** Body text has a contrast ratio of at least 4.5:1 with its background. Large text and icons have at least 3:1.
+- **Color.** A status keeps its color on every screen, and a shape or a word carries the same meaning.
+- **Focus.** Every control, including a text field, shows keyboard focus. Focus moves in reading order.
+- **Targets.** A target is at least 44 points on a touch screen and 24px with a pointer. Extend the hit area when the visible shape is smaller. Inline actions inside text can be smaller.
+- **Actions.** Anything that acts when pressed looks like it does: an icon button, a button shape, a chevron or a hover fill. A status never looks pressable.
+- **States.** Loading and disabled states exist. Pending shows on the control that was pressed.
+- **Overflow.** The reader can see the full text of a cut title somewhere. Content that scrolls under a bar has a fade or a fill over it.
+- **Screen reader.** Headings and groups follow the layout. Every icon button has a name, and every set of choices is named by its question.
+
+Confirm each finding in the code. Then report where it is, how bad it is and the specific fix. Suggest fixes before a redesign. Don't report a choice that the project made on purpose, such as its font or type sizes.
 
 ## Run a design pass
 
